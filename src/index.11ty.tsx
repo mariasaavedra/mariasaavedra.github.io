@@ -18,20 +18,20 @@ export default function Index({ collections }: Props) {
 	return (
 		<>
 			<header className="intro">
-				<p>
-					<strong>Field notes</strong> | <em>feeld nohts</em> |
+				<p className="intro-headword">
+					<strong>Field notes</strong> | <em className="intro-aside">feeld nohts</em> |
 				</p>
-				<p>
-					<em>plural noun</em>
+				<p className="intro-label">
+					<em className="intro-aside">plural noun</em>
 				</p>
-				<p>
+				<p className="intro-text">
 					Written records of observations, experiences, and reflections gathered in the course of an inquiry.
 				</p>
-				<p>
+				<p className="intro-text">
 					Collected here are my own. Most are the result of a rather innocent curiosity that got a little out of hand.
 				</p>
-				<p>
-					— <strong>MS</strong> | <em>em-es</em> | <em>abbr. personal name</em>
+				<p className="intro-signoff">
+					— <span>MS</span> | <em className="intro-aside">em-es</em> | <em className="intro-aside">abbr. personal name</em>
 				</p>
 			</header>
 			<ul className="post-list">

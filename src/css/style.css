@@ -236,3 +236,50 @@ video {
   line-height: 1.5;
   letter-spacing: 0.02em;
 }
+
+/* Index intro: dictionary-entry header */
+.intro-headword {
+  margin-bottom: 0.15em; /* pulls the part-of-speech label up to the headword */
+}
+
+.intro-label {
+  margin-bottom: 1.25em;
+}
+
+.intro {
+  --intro-grey: #767676;
+  --intro-rule: #d9d9d9;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  .intro {
+    --intro-grey: #8f8f8f;
+    --intro-rule: #3a3a3a;
+  }
+}
+
+.intro-aside {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.8em;
+  color: var(--intro-grey);
+}
+
+.intro-text {
+  margin-bottom: 1rem; /* the two sentences sit flush; the sign-off supplies the gap below */
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--intro-grey);
+}
+
+.intro-signoff {
+  margin-top: 1.75em;
+  font-size: 0.9rem;
+  color: var(--intro-grey);
+}
+
+.intro {
+  margin-bottom: 2.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--intro-rule);
+}
