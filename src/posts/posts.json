@@ -1,5 +1,5 @@
 {
-	"layout": "post.11ty.js",
+	"layout": "post.11ty.tsx",
 	"tags": "posts",
 	"series": "Engineering Field Notes"
 }

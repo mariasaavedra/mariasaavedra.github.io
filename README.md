@@ -13,26 +13,26 @@ Personal blog, built with [Eleventy](https://www.11ty.dev/) (v3, ESM) using [MDX
 ## Structure
 
 ```
-eleventy.config.js     Eleventy config: MDX extension, posts collection, dirs
+eleventy.config.ts     Eleventy config (TS): MDX + TS/TSX extensions, posts collection, dirs
 src/
   index.mdx            Home page, lists all posts
   css/style.css        Site styles (copied to _site/css as-is)
   posts/               One .mdx file per article
     posts.json         Directory data: layout, `posts` tag, series name
   _includes/
-    base.11ty.js       Base HTML layout
-    post.11ty.js       Article layout (wraps base)
+    base.11ty.tsx      Base HTML layout (TSX)
+    post.11ty.tsx      Article layout (TSX, wraps base)
 .github/workflows/
   deploy.yml           Builds and deploys to GitHub Pages on push to main
 ```
 
 ## How MDX is wired up
 
-`eleventy.config.js` registers an `mdx` template format. Each file is compiled with `@mdx-js/mdx` (with `remark-gfm` for tables) and rendered to static HTML with `react-dom/server`. There's no client-side React.
+`eleventy.config.ts` (loaded via `tsx`) registers `mdx` and `11ty.{jsx,ts,tsx}` template formats; `npm run typecheck` runs `tsc`. Each file is compiled with `@mdx-js/mdx` (with `remark-gfm` for tables) and rendered to static HTML with `react-dom/server`. There's no client-side React.
 
 - Front matter and the data cascade are available inside MDX as `props`, e.g. `props.collections.posts`.
 - Components can be defined inline in an `.mdx` file with `export function`.
-- Layouts are plain JS templates (`*.11ty.js`) that receive the rendered MDX as `data.content`.
+- Layouts are TypeScript/JSX templates (`*.11ty.tsx`, rendered via `tsx`) that receive the rendered MDX as `data.content`.
 
 ## Writing a post
 
