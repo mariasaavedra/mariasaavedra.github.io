@@ -15,7 +15,7 @@ Personal blog, built with [Eleventy](https://www.11ty.dev/) (v3, ESM) using [MDX
 ```
 eleventy.config.ts     Eleventy config (TS): MDX + TS/TSX extensions, posts collection, dirs
 src/
-  index.mdx            Home page, lists all posts
+  index.11ty.tsx       Home page (TSX), lists all posts; registers its own schema
   css/style.css        Site styles (copied to _site/css as-is)
   posts/               One .mdx file per article
     posts.json         Directory data: layout, `posts` tag, series name
@@ -24,7 +24,6 @@ src/
     post.11ty.tsx      Article layout (TSX, wraps base)
   _schemas/            Zod content contracts (page, post) + validate helper
   _types/eleventy.ts   Eleventy-generated types (page, collection item)
-  index.11tydata.js    Registers the page schema for the index
   posts/posts.11tydata.js  Registers the post schema for everything in posts/
 .github/workflows/
   deploy.yml           Builds and deploys to GitHub Pages on push to main
@@ -57,7 +56,7 @@ It's published at `/posts/my-post/`. `order` controls the order on the home page
 
 ## Content schemas
 
-Zod schemas in `src/_schemas/` are the single source of truth; types come from `z.infer`. They are registered per directory/template via `eleventyDataSchema` (`*.11tydata.js` shims, because Eleventy can't discover `.ts` data files), so posts don't reference them. To add a field, edit `post.ts`.
+Zod schemas in `src/_schemas/` are the single source of truth; types come from `z.infer`. They are registered via `eleventyDataSchema`: for posts, in a directory data file (`posts.11tydata.js`, a shim because Eleventy can't discover `.ts` data files), so individual posts don't reference them; for the index, in its own `data` export. To add a field, edit `post.ts`.
 
 - **Runtime**: invalid data fails the build with the file and property. The `posts` collection builder also validates, since collections are built *before* `eleventyDataSchema` runs, and rejects duplicate `order` values.
 - **Compile time**: layout parameter types are trust, not a guarantee; they are only sound because the schema ran first. MDX files are not type-checked.
