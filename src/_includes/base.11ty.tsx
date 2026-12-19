@@ -10,7 +10,7 @@ export default function Base(data: RenderData<PageData>) {
 				<link rel="preconnect" href="https://fonts.googleapis.com" />
 				<link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
 				<link
-					href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..700&display=swap"
+					href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
 					rel="stylesheet"
 				/>
 				<link rel="stylesheet" href="/css/style.css" />

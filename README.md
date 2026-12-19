@@ -22,6 +22,10 @@ src/
   _includes/
     base.11ty.tsx      Base HTML layout (TSX)
     post.11ty.tsx      Article layout (TSX, wraps base)
+  _schemas/            Zod content contracts (page, post) + validate helper
+  _types/eleventy.ts   Eleventy-generated types (page, collection item)
+  index.11tydata.js    Registers the page schema for the index
+  posts/posts.11tydata.js  Registers the post schema for everything in posts/
 .github/workflows/
   deploy.yml           Builds and deploys to GitHub Pages on push to main
 ```
@@ -49,7 +53,16 @@ order: 5
 Post content in Markdown. JSX works too.
 ```
 
-It's published at `/posts/my-post/`. `order` controls the order on the home page (ascending).
+It's published at `/posts/my-post/`. `order` controls the order on the home page (ascending); it must be unique, but gaps are fine.
+
+## Content schemas
+
+Zod schemas in `src/_schemas/` are the single source of truth; types come from `z.infer`. They are registered per directory/template via `eleventyDataSchema` (`*.11tydata.js` shims, because Eleventy can't discover `.ts` data files), so posts don't reference them. To add a field, edit `post.ts`.
+
+- **Runtime**: invalid data fails the build with the file and property. The `posts` collection builder also validates, since collections are built *before* `eleventyDataSchema` runs, and rejects duplicate `order` values.
+- **Compile time**: layout parameter types are trust, not a guarantee; they are only sound because the schema ran first. MDX files are not type-checked.
+- Validation never replaces Eleventy's data: no defaults, coercion or transforms are applied.
+- `npm run typecheck` runs in CI before the build.
 
 Gotchas: in MDX, a bare `{` or `<` in prose is parsed as JSX, so put code in backticks or escape the character.
 
