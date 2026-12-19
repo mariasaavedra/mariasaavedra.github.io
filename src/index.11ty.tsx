@@ -17,8 +17,23 @@ type Props = RenderData<PageData> & {
 export default function Index({ collections }: Props) {
 	return (
 		<>
-			<h1>Field Notes</h1>
-			<p>A personal log of problems encountered, decisions made, and things learned</p>
+			<header className="intro">
+				<p>
+					<strong>Field notes</strong> | <em>feeld nohts</em> |
+				</p>
+				<p>
+					<em>plural noun</em>
+				</p>
+				<p>
+					Written records of observations, experiences, and reflections gathered in the course of an inquiry.
+				</p>
+				<p>
+					Collected here are my own. Most are the result of a rather innocent curiosity that got a little out of hand.
+				</p>
+				<p>
+					— <strong>MS</strong> | <em>em-es</em> | <em>abbr. personal name</em>
+				</p>
+			</header>
 			<ul className="post-list">
 				{collections.posts.map((post) => (
 					<li key={post.url}>

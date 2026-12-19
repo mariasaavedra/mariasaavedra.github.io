@@ -44,20 +44,6 @@ body {
   line-height: 1.7;
 }
 
-/* Drifting halftone background. Animated via transform (GPU-composited). */
-body::before {
-  content: "";
-  position: fixed;
-  /* Oversized by one tile up/left, the direction we drift from, so no edge ever shows. */
-  inset: -801px 0 0 -660px;
-  z-index: -1;
-  pointer-events: none;
-  background: url("/images/halftone-bg.png") repeat;
-  background-size: 660px 801px; /* ~half of the 1318x1600 source, for crisp dots */
-  animation: halftone-drift 90s linear infinite;
-  opacity: 45%;
-}
-
 @keyframes halftone-drift {
   to {
     transform: translate(660px, 801px); /* exactly one tile: seamless loop */
@@ -125,7 +111,7 @@ li + li {
 a {
   color: var(--link);
   font-weight: 500;
-  text-underline-offset: 0.15em;
+  text-decoration: none;
 }
 
 a:hover {
