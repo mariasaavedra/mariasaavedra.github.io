@@ -14,6 +14,7 @@ const tsFormats = ["11ty.jsx", "11ty.ts", "11ty.tsx"];
 
 export default function (eleventyConfig: UserConfig) {
 	eleventyConfig.addPassthroughCopy("src/css");
+	eleventyConfig.addPassthroughCopy("src/images");
 	eleventyConfig.addTemplateFormats("mdx");
 
 	// TypeScript / JSX templates. Strings pass through; React elements are rendered to HTML.

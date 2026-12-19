@@ -36,7 +36,8 @@ html {
 
 body {
 	margin: 0;
-	background: var(--bg);
+	background: var(--bg) url("/images/halftone-bg.png") repeat;
+	background-size: 660px auto; /* half of the 1318px source, for crisp dots */
 	color: var(--text);
 	font-family: var(--font-body);
 	font-optical-sizing: auto;
