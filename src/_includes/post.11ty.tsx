@@ -1,10 +1,13 @@
-import type { PageData } from "./types.ts";
+import type { PostData } from "../_schemas/post.ts";
+import type { PageData } from "../_schemas/page.ts";
+import type { RenderData } from "../_types/eleventy.ts";
 
 export const data = {
 	layout: "base.11ty.tsx",
-};
+} satisfies Pick<PageData, "layout">;
 
-export default function Post(data: PageData) {
+// Compile-time only: sound because eleventyDataSchema validated this page before render.
+export default function Post(data: RenderData<PostData>) {
 	return (
 		<article>
 			<p className="post-meta">

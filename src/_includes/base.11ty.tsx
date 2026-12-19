@@ -1,6 +1,7 @@
-import type { PageData } from "./types.ts";
+import type { PageData } from "../_schemas/page.ts";
+import type { RenderData } from "../_types/eleventy.ts";
 
-export default function Base(data: PageData) {
+export default function Base(data: RenderData<PageData>) {
 	return (
 		<html lang="en">
 			<head>
