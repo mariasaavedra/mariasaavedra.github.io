@@ -24,6 +24,7 @@ export default function Index({ collections }: Props) {
 					<li key={post.url}>
 						<a href={post.url}>{post.data.title}</a>
 						<p>{post.data.subtitle}</p>
+						<span className="pill">{post.data.topic}</span>
 					</li>
 				))}
 			</ul>

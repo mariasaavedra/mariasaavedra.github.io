@@ -208,3 +208,17 @@ video {
 	margin: 0.25rem 0 0;
 	color: var(--muted);
 }
+
+.pill {
+	display: inline-block;
+	margin-top: 0.6rem;
+	padding: 0.15rem 0.7rem;
+	border: 1px solid var(--border);
+	border-radius: 9999px;
+	background: var(--code-bg);
+	color: var(--muted);
+	font-size: 0.75rem;
+	font-weight: 500;
+	line-height: 1.5;
+	letter-spacing: 0.02em;
+}
