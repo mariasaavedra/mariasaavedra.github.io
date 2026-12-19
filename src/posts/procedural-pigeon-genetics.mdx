@@ -1,0 +1,91 @@
+---
+title: Building a genetics-driven procedural 3D pigeon simulator
+subtitle: An encounter with a particularly beautiful pigeon in New York led me to explore the computational modeling of genetic expression.
+topic: Computational Genetics
+order: 6
+---
+
+Earlier this year, I had to go to the East Coast for work, and once I was done, I took the train up to New York City. The next morning, while walking around, I noticed the most beautiful red-and-white pied pigeon. I had never seen a pigeon look remotely like that in my life.
+
+After that, I was eager to photograph as many varieties as I could during my trip. Though, in my earnestness, I ended up observing far more than I remembered to document.
+
+## A newfound appreciation for pigeons
+
+Once I was home, I shared my newfound fascination with pigeons and the few photos I happened to take. I was genuinely surprised by how commonly pigeons are regarded as vermin.
+
+We domesticated pigeons. Their abundance in our cities is largely of our own making. For centuries, we relied on them to carry our correspondence. Some were quite literally war heroes. I find their fall from grace unsettling.
+
+Anyway, I kept thinking about that pigeon I saw on my first morning in New York. What accounted for such remarkable variation?
+
+## Pigeons as a model for genetics
+
+While reading about breeding racing pigeons, I discovered that pigeons are actually an exceptional model for studying genetics and inheritance. Charles Darwin himself kept and bred pigeons to inform his understanding of evolution.
+
+I eventually came across some wonderful educational material from the [University of Utah's Genetic Science Learning Center](https://learn.genetics.utah.edu/content/pigeons/) and thought it would be interesting to translate what I was learning into an interactive application.
+
+## Modeling genotype and phenotype
+
+I built a client-side application using React, TypeScript, and Three.js that allows you to manipulate a pigeon's genotype and observe its resulting phenotype in three dimensions.
+
+The simulator models several genetic traits, including:
+
+- Major plumage color
+- Wing pattern
+- Pigment dilution
+- Recessive red
+- Spread
+- Piebald markings
+- Albinism
+- Eye color
+- Head crests
+- Foot feathering
+
+What made this particularly interesting to implement was that these traits cannot all be evaluated independently.
+
+For instance, a pigeon can carry two alleles for orange eyes but present with dark bull eyes when it is homozygous for recessive white. This is an example of epistasis, where variation at one genetic locus masks the expression of another.
+
+The distinction between what a pigeon genetically carries and what it visibly expresses became an important part of the application.
+
+## From genetic rules to geometry
+
+Rather than creating an individual 3D model for every possible variation, I used a shared model and procedurally modified its appearance according to the expressed genetic traits.
+
+The application separates the genotype, the rules used to resolve its phenotype, and the visual representation of that phenotype.
+
+You can modify individual alleles, generate randomized specimens, or reproduce a previously generated pigeon using its seed.
+
+I've done my best to represent the documented genetic relationships faithfully, though the visual representations are stylized, and I've tried to be explicit about assumptions where the literature doesn't provide a definitive answer.
+
+## The simulator
+
+<iframe
+  src="https://pigeon-blond.vercel.app/"
+  title="Interactive pigeon genetics simulator"
+  width="100%"
+  height="720"
+  loading="lazy"
+  style={{
+    border: 0,
+    borderRadius: "8px",
+  }}
+/>
+
+[Open the simulator in a separate tab](https://pigeon-blond.vercel.app/).
+
+## Where this landed
+
+It's been a rather delightful exercise in applying what I do professionally to something I'm personally curious about.
+
+I find it amusing that this whole thing came about because I happened to notice a particularly beautiful bird one morning in New York.
+
+They're clumsy, awkward, docile, and so incredibly endearing. I hope you find them as delightful as I do.
+
+## References
+
+- [University of Utah — Pigeon Breeding: Genetics at Work](https://learn.genetics.utah.edu/content/pigeons/)
+- [Domyan et al., 2014 — Genetic basis of plumage color](https://doi.org/10.1016/j.cub.2014.01.020)
+- [Vickrey et al., 2018 — Genetic basis of wing patterns](https://doi.org/10.7554/eLife.34803)
+- [Shapiro et al., 2013 — Genetic basis of head crests](https://pubmed.ncbi.nlm.nih.gov/23371554/)
+- [Domyan et al., 2016 — Genetic basis of foot feathering](https://doi.org/10.7554/eLife.12115)
+- [Maclary et al., 2021 — Genetic basis of iris coloration](https://pmc.ncbi.nlm.nih.gov/articles/PMC8662629/)
+- [Maclary et al., 2023 — Genetic basis of piebalding](https://pmc.ncbi.nlm.nih.gov/articles/PMC10588866/)
